@@ -6,7 +6,7 @@
  * See LICENSE for full AGPLv3 terms and NOTICE for trademark & commercial licensing.
  */
 
-const CACHE_NAME = 'shri-sarvam-v2-inapp';
+const CACHE_NAME = 'shri-sarvam-v3-jaap';
 const CORE_ASSETS = [
   './',
   './index.html',

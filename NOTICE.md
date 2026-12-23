@@ -25,7 +25,7 @@ Pursuant to **Section 7(e)** of the GNU Affero General Public License v3.0, this
 The following names, titles, and assets remain the exclusive property of **B. R. Shriradhakrishnasharnam / Shriradhakrishnasharnam Informatics**:
 
 - **"Shriradhakrishnasharnam Informatics"** and its trilingual initiative taglines
-- All **"Shri"** ecosystem product names: **"Shri Panchangam"**, **"Shri Pratispardha"**, **"Shri Karyalaya"**, **"Shri Vittam"**, **"Shri Aarogyam"**, **"Shri Anveshaka"**, **"Shri Sanganaka"**, **"Shri Sarvam"**, and all future "Shri" ecosystem product names
+- All **"Shri"** ecosystem product names: **"Shri Panchangam"**, **"Shri Radha Krishna Naam Jaap Sadhana"**, **"Shri Pratispardha"**, **"Shri Karyalaya"**, **"Shri Vittam"**, **"Shri Aarogyam"**, **"Shri Anveshaka"**, **"Shri Sanganaka"**, **"Shri Sarvam"**, and all future "Shri" ecosystem product names
 - The Devanagari **"श्री"** emblem, saffron-vermilion badge favicon (`favicon.svg`), and associated iconography
 
 Third-party forks, modified builds, or independent network deployments must remove these brand assets and use distinct naming so as not to imply official affiliation, sponsorship, or endorsement by Shriradhakrishnasharnam Informatics.

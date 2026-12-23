@@ -354,7 +354,7 @@ window.ShriApp = (() => {
     if (currentRoute === 'vault' && window.ShriVault) window.ShriVault.render();
   }
 
-  // Global Instant Search across all 7 apps, videos, short clips, microblog posts, hashtags, and channels
+  // Global Instant Search across all 8 apps, videos, short clips, microblog posts, hashtags, and channels
   async function runGlobalSearch(rawQuery) {
     const dropdown = document.getElementById('globalSearchResults');
     const clearBtn = document.getElementById('globalSearchClear');

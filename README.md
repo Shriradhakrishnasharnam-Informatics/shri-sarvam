@@ -21,11 +21,12 @@ Built with zero ads, zero trackers, zero algorithmic manipulation, and zero mand
 
 ## Integrated Ecosystem Modules
 
-Shri Sarvam connects all **7** independent, open-source **Shri** applications under one unified shell with category filtering, pin-to-favorites, live reachability indicators, and instant global search:
+Shri Sarvam connects all **8** independent, open-source **Shri** applications under one unified shell with category filtering, pin-to-favorites, live reachability indicators, native same-tab Keep-Alive launching, and instant global search:
 
 | Module | Repository | Live App | Primary Scope |
 | :--- | :--- | :--- | :--- |
 | **Shri Panchangam** | [`shri-panchangam`](https://github.com/Shriradhakrishnasharnam-Informatics/shri-panchangam) | [Launch](https://shriradhakrishnasharnam-informatics.github.io/shri-panchangam/) | Hindu Panchang, Muhurta guidance, Vrat radar, and 1-tap Sanskrit Sankalpa generation |
+| **Shri Radha Krishna Naam Jaap Sadhana** | [`shriradhakrishna-naam-jaap-sadhana`](https://github.com/Shriradhakrishnasharnam-Informatics/shriradhakrishna-naam-jaap-sadhana) | [Launch](https://shriradhakrishnasharnam-informatics.github.io/shriradhakrishna-naam-jaap-sadhana/) | Offline Naam Jaap counter, Mala tracker, sankalpa goals, and serene daily bhakti sadhana |
 | **Shri Pratispardha** | [`shri-pratispardha`](https://github.com/Shriradhakrishnasharnam-Informatics/shri-pratispardha) | [Launch](https://shriradhakrishnasharnam-informatics.github.io/shri-pratispardha/) | All-India competitive examinations and Shri Form-Setu |
 | **Shri Karyalaya** | [`shri-karyalaya`](https://github.com/Shriradhakrishnasharnam-Informatics/shri-karyalaya) | [Launch](https://shriradhakrishnasharnam-informatics.github.io/shri-karyalaya/) | Offline office suite, universal reader, media utilities, and Lipi-Setu |
 | **Shri Vittam** | [`shri-vittam`](https://github.com/Shriradhakrishnasharnam-Informatics/shri-vittam) | [Launch](https://shriradhakrishnasharnam-informatics.github.io/shri-vittam/) | Personal finance ledger, portfolios, and A4 family legacy dossier |
@@ -37,8 +38,8 @@ Shri Sarvam connects all **7** independent, open-source **Shri** applications un
 
 ## Core Capabilities & Media Modules
 
-* **Unified Ecosystem Command Center:** Visual launcher uniting all 7 Shri applications with category tags, trilingual descriptions, pin-to-favorites, online reachability pings, activity strip, and PWA install prompt.
-* **Global Instant Search & Shared Preferences:** Searches instantaneously across all 7 Shri apps, long-form videos, short clips, microblog posts, hashtags, and creator channels. Synchronizes language, Light/Dark/Grayscale theme, font scale, and playback defaults via `localStorage`.
+* **Unified Ecosystem Command Center:** Visual launcher uniting all 8 Shri applications inside a native same-tab Keep-Alive workspace with category tags, trilingual descriptions, pin-to-favorites, online reachability pings, activity strip, and PWA install prompt.
+* **Global Instant Search & Shared Preferences:** Searches instantaneously across all 8 Shri apps, long-form videos, short clips, microblog posts, hashtags, and creator channels. Synchronizes language, Light/Dark/Grayscale theme, font scale, and playback defaults via `localStorage`.
 * **Long-Form Video Sharing (`Video Channels`):** Category-filtered discovery grid, creator channel profiles, and a full **Theater Watch View** supporting local video files, direct `.mp4`/`.webm` stream URLs, offline procedural canvas playback demos, clickable **Chapter Timestamps**, playback speed (`0.5x`–`2.0x`), Picture-in-Picture, Theater Mode, `.vtt`/`.srt` subtitles, Watch Later queue, custom playlists, watch history with resume timestamps, likes, and threaded comments.
 * **Short-Form Vertical Video Feed (`Short Clips`):** Full-height **9:16 vertical scroll-snap feed** engineered for touch swiping on mobile and centered theater framing with keyboard Up/Down navigation on 12-inch tablets. Includes a clean right-side action rail (like, comment drawer, bookmark, mute/unmute, speed, share card PNG), tap-to-pause/play, subtle scrubber, creator badge, expandable `#hashtag` captions, and seamless looping.
 * **Microblogging & Public Discourse (`Microblog`):** Clean chronological and topic-filtered timeline (Latest, Following, Bookmarks, Trending Tags) with zero algorithmic manipulation. Features a rich composer (500-character counter, `#hashtag` auto-linking, client-side canvas image compression, link preview cards, **2–4 option interactive polls**, and drafts), threaded replies, reposts/quote-posts, likes, bookmarks, and **1-tap shareable Post Card PNG** export.
@@ -61,7 +62,7 @@ Every navigation tab, module card, video control, short-clip overlay, microblog 
 ## Phased Architectural Roadmap
 
 1. **Phase 1 & 2 — Unified Offline Shell, Local Media Suite & Open Feeds (Current):**
-   * Standalone zero-backend PWA with relative-path GitHub Pages compatibility (`./`), versioned Service Worker (`sw.js`), IndexedDB (`SRK_Sarvam_DB`), 7-app launcher, Long-Form Video Sharing, Short-Form Vertical Video Feed, Microblogging & Public Discourse, Unified Creator Studio, and portable JSON Community Feeds.
+   * Standalone zero-backend PWA with relative-path GitHub Pages compatibility (`./`), versioned Service Worker (`sw.js`), IndexedDB (`SRK_Sarvam_DB`), 8-app native Keep-Alive launcher, Long-Form Video Sharing, Short-Form Vertical Video Feed, Microblogging & Public Discourse, Unified Creator Studio, and portable JSON Community Feeds.
 2. **Phase 3 — Opt-In Networked Sync & Federation (`js/backend-adapter.js`):**
    * All data read/write operations are abstracted behind the modular `StorageAndFeedAdapter` class, ready for optional user-owned encrypted cloud sync, remote federation relays, and custom backend providers while preserving 100% offline local ownership.
 

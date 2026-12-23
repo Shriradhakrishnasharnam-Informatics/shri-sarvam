@@ -98,6 +98,24 @@ window.ShriEcosystem = (() => {
         hi: 'ऑफ़लाइन स्थायी ब्राउज़र संगणक (WASM) एवं स्व-स्वामित्व क्लाउड PC सेतु।',
         sa: 'ऑफ़लाइन-स्थायी-गवेषक-सङ्गणकः (WASM) तथा स्वकीय-मेघ-सङ्गणक-सेतुः।'
       }
+    },
+    {
+      id: 'shriradhakrishna-naam-jaap-sadhana',
+      glyph: 'जप',
+      color: '#B4341C',
+      category: 'culture',
+      url: 'https://shriradhakrishnasharnam-informatics.github.io/shriradhakrishna-naam-jaap-sadhana/',
+      repoUrl: 'https://github.com/Shriradhakrishnasharnam-Informatics/shriradhakrishna-naam-jaap-sadhana',
+      name: {
+        en: 'Shri Radha Krishna Naam Jaap Sadhana',
+        hi: 'श्री राधा कृष्ण नाम जप साधना',
+        sa: 'श्रीराधाकृष्णनामजपसाधना'
+      },
+      desc: {
+        en: 'Offline Naam Jaap counter, Mala tracker, sankalpa goals, and serene daily bhakti sadhana.',
+        hi: 'ऑफ़लाइन नाम जप गणक, माला ट्रैकर, संकल्प लक्ष्य एवं शांत दैनिक भक्ति साधना।',
+        sa: 'ऑफ़लाइन नामजपगणकम्, माला-अभिलेखः, सङ्कल्पलक्ष्यं च शान्तदैनिकभक्तिसाधनायै।'
+      }
     }
   ];
 
