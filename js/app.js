@@ -507,7 +507,12 @@ window.ShriApp = (() => {
 
   function registerServiceWorker() {
     if ('serviceWorker' in navigator && location.protocol !== 'file:') {
-      navigator.serviceWorker.register('./sw.js').catch(() => {});
+      navigator.serviceWorker
+        .register('./sw.js', { updateViaCache: 'none' })
+        .then((reg) => {
+          reg.update().catch(() => {});
+        })
+        .catch(() => {});
     }
   }
 
@@ -596,9 +601,9 @@ window.ShriApp = (() => {
     window.addEventListener('offline', updateNetworkIndicator);
 
     // Android hardware/gesture Back & browser history navigation
-    window.addEventListener('popstate', () => {
+    window.onpopstate = () => {
       applyHashRoute(true);
-    });
+    };
 
     // PWA Install prompt capture
     window.addEventListener('beforeinstallprompt', (e) => {
@@ -624,6 +629,9 @@ window.ShriApp = (() => {
 
   document.addEventListener('DOMContentLoaded', init);
 
+  // Explicit global alias for same-tab native embedded module launching
+  window.openModuleInApp = (moduleId, opts = {}) => openMiniApp(moduleId, opts);
+
   return {
     ICONS,
     esc,
@@ -641,6 +649,7 @@ window.ShriApp = (() => {
     dismissInstallBanner,
     navigate,
     openMiniApp,
+    openModuleInApp: (moduleId, opts = {}) => openMiniApp(moduleId, opts),
     exitMiniAppViaBack,
     refreshAllLanguage,
     getCurrentRoute: () => currentRoute

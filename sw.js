@@ -6,7 +6,7 @@
  * See LICENSE for full AGPLv3 terms and NOTICE for trademark & commercial licensing.
  */
 
-const CACHE_NAME = 'shri-sarvam-v1.1.0';
+const CACHE_NAME = 'shri-sarvam-v2-inapp';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -29,24 +29,47 @@ const CORE_ASSETS = [
   './js/vault.js'
 ];
 
+function isNetworkFirstAsset(request, url) {
+  if (request.mode === 'navigate') return true;
+  const path = url.pathname.toLowerCase();
+  return (
+    path.endsWith('/') ||
+    path.endsWith('.html') ||
+    path.endsWith('.js') ||
+    path.endsWith('.css') ||
+    path.endsWith('.json')
+  );
+}
+
 self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(CORE_ASSETS))
+    caches
+      .open(CACHE_NAME)
+      .then((cache) =>
+        // Fetch fresh network copies during install to avoid HTTP cache staleness
+        Promise.all(
+          CORE_ASSETS.map((asset) =>
+            cache.add(new Request(asset, { cache: 'reload' })).catch(() => cache.add(asset))
+          )
+        )
+      )
+      .then(() => self.skipWaiting())
   );
-  self.skipWaiting();
 });
 
 self.addEventListener('activate', (event) => {
   event.waitUntil(
-    caches.keys().then((keys) =>
-      Promise.all(
-        keys
-          .filter((key) => key.startsWith('shri-sarvam-') && key !== CACHE_NAME)
-          .map((key) => caches.delete(key))
+    caches
+      .keys()
+      .then((keys) =>
+        Promise.all(
+          keys
+            .filter((key) => key !== CACHE_NAME)
+            .map((key) => caches.delete(key))
+        )
       )
-    )
+      .then(() => self.clients.claim())
   );
-  self.clients.claim();
 });
 
 self.addEventListener('fetch', (event) => {
@@ -54,8 +77,6 @@ self.addEventListener('fetch', (event) => {
   if (request.method !== 'GET') return;
 
   const url = new URL(request.url);
-  // Only handle same-origin requests via cache-first / stale-while-revalidate;
-  // let cross-origin pings, JSON community feeds, and external media pass cleanly.
   if (url.origin !== self.location.origin) {
     // Cache Google Fonts stylesheets & font files opportunistically
     if (url.hostname === 'fonts.googleapis.com' || url.hostname === 'fonts.gstatic.com') {
@@ -76,23 +97,15 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Navigation requests fall back to cached index.html for offline SPA routing
-  if (request.mode === 'navigate') {
+  // Only intercept requests within Shri Sarvam's own scope subpath
+  const scopePath = new URL(self.registration.scope).pathname;
+  if (!url.pathname.startsWith(scopePath)) return;
+
+  // Network-First for index.html, .js, .css, .json, and navigations
+  // so updates deploy immediately instead of getting stuck on stale cache.
+  if (isNetworkFirstAsset(request, url)) {
     event.respondWith(
       fetch(request)
-        .then((response) => {
-          const clone = response.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put(request, clone));
-          return response;
-        })
-        .catch(() => caches.match('./index.html'))
-    );
-    return;
-  }
-
-  event.respondWith(
-    caches.match(request).then((cached) => {
-      const fetchPromise = fetch(request)
         .then((response) => {
           if (response && response.status === 200 && response.type === 'basic') {
             const clone = response.clone();
@@ -100,8 +113,28 @@ self.addEventListener('fetch', (event) => {
           }
           return response;
         })
-        .catch(() => cached);
-      return cached || fetchPromise;
+        .catch(() =>
+          caches.match(request).then((cached) => {
+            if (cached) return cached;
+            if (request.mode === 'navigate') return caches.match('./index.html');
+            return undefined;
+          })
+        )
+    );
+    return;
+  }
+
+  // Cache-First for immutable icons / images / static media
+  event.respondWith(
+    caches.match(request).then((cached) => {
+      if (cached) return cached;
+      return fetch(request).then((response) => {
+        if (response && response.status === 200 && response.type === 'basic') {
+          const clone = response.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(request, clone));
+        }
+        return response;
+      });
     })
   );
 });

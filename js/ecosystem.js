@@ -181,7 +181,7 @@ window.ShriEcosystem = (() => {
           <span class="status-dot ${st}"></span>
           <span class="status-text">${esc(stLabel)}</span>
         </span>
-        <button type="button" class="btn btn-primary btn-sm" data-launch-btn="${esc(app.id)}">
+        <button type="button" class="btn btn-primary btn-sm launch-module-btn" data-module-id="${esc(app.id)}">
           ${esc(t('openApp'))} ${window.ShriApp.ICONS.arrowRight}
         </button>
       </div>
@@ -291,7 +291,7 @@ window.ShriEcosystem = (() => {
         </div>
         <div class="recent-strip" style="margin-bottom:1.25rem;">
           ${pinnedApps.map((app) => `
-            <button type="button" class="recent-item-card" data-launch-btn="${esc(app.id)}">
+            <button type="button" class="recent-item-card launch-module-btn" data-module-id="${esc(app.id)}">
               <span class="app-icon-tile" style="width:40px;height:40px;font-size:1.1rem;--app-accent:${esc(app.color)}">${esc(app.glyph)}</span>
               <span style="min-width:0;flex:1;">
                 <strong style="display:block;font-size:var(--fs-sm);color:var(--text-primary);">${esc(pick(app.name))}${runningIds.includes(app.id) ? `<span class="app-card-running-pill">${esc(t('runningBadge'))}</span>` : ''}</strong>
@@ -354,23 +354,23 @@ window.ShriEcosystem = (() => {
       });
     });
 
-    panel.querySelectorAll('[data-launch-btn]').forEach((btn) => {
+    panel.querySelectorAll('.launch-module-btn').forEach((btn) => {
       btn.addEventListener('click', (e) => {
         e.stopPropagation();
-        window.ShriApp.openMiniApp(btn.dataset.launchBtn);
+        window.openModuleInApp(btn.dataset.moduleId);
       });
     });
 
     panel.querySelectorAll('[data-launch-card]').forEach((card) => {
       card.addEventListener('click', (e) => {
         if (e.target.closest('[data-pin-id]')) return;
-        window.ShriApp.openMiniApp(card.dataset.launchCard);
+        window.openModuleInApp(card.dataset.launchCard);
       });
       card.addEventListener('keydown', (e) => {
         if (e.target.closest('[data-pin-id]')) return;
         if (e.key === 'Enter' || e.key === ' ') {
           e.preventDefault();
-          window.ShriApp.openMiniApp(card.dataset.launchCard);
+          window.openModuleInApp(card.dataset.launchCard);
         }
       });
     });
