@@ -1,0 +1,43 @@
+{
+  "name": "Shri Sarvam — श्री सर्वम्",
+  "short_name": "Shri Sarvam",
+  "description": "Open-source, offline-first Super-App Shell, Ecosystem Launcher, and Decentralized Media & Microblogging PWA by Shriradhakrishnasharnam Informatics.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#FAF7F2",
+  "theme_color": "#D84315",
+  "lang": "hi",
+  "categories": ["productivity", "education", "lifestyle", "entertainment"],
+  "icons": [
+    {
+      "src": "./favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Ecosystem Hub",
+      "url": "./index.html#home",
+      "icons": [{ "src": "./favicon.svg", "sizes": "any", "type": "image/svg+xml" }]
+    },
+    {
+      "name": "Video Channels",
+      "url": "./index.html#videos",
+      "icons": [{ "src": "./favicon.svg", "sizes": "any", "type": "image/svg+xml" }]
+    },
+    {
+      "name": "Short Clips",
+      "url": "./index.html#clips",
+      "icons": [{ "src": "./favicon.svg", "sizes": "any", "type": "image/svg+xml" }]
+    },
+    {
+      "name": "Microblog",
+      "url": "./index.html#microblog",
+      "icons": [{ "src": "./favicon.svg", "sizes": "any", "type": "image/svg+xml" }]
+    }
+  ]
+}

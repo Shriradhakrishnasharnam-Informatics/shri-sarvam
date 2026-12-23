@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<!--
+ * Shriradhakrishnasharnam Informatics — Shri Software Ecosystem
+ * Copyright (C) 2026 B. R. Shriradhakrishnasharnam / Shriradhakrishnasharnam Informatics
+ *
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ * See LICENSE for full AGPLv3 terms and NOTICE for trademark & commercial licensing.
+-->
+<html lang="hi" data-theme="light" data-font-scale="md">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#D84315">
+  <meta name="description" content="Shri Sarvam (श्री सर्वम्) — Open-source, offline-first Super-App Shell, 7-app Shri Ecosystem Launcher, Long-Form Video Sharing, Short-Form Vertical Video Feed, Microblogging, and Decentralized Community Feeds PWA.">
+  <title>श्री सर्वम् — Shri Sarvam</title>
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <link rel="apple-touch-icon" href="./favicon.svg">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Serif+Devanagari:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/theme.css">
+  <link rel="stylesheet" href="./css/layout.css">
+  <link rel="stylesheet" href="./css/modules.css">
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Application Bar -->
+    <header class="topbar" role="banner">
+      <button type="button" id="sidebarToggleBtn" class="btn btn-ghost btn-icon" data-i18n-title="sidebarToggle" aria-label="Toggle sidebar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+        </svg>
+      </button>
+
+      <button type="button" class="topbar-brand" id="brandHomeBtn" aria-label="Shri Sarvam Home">
+        <img src="./favicon.svg" alt="श्री" width="34" height="34">
+        <span class="topbar-brand-text">
+          <span class="topbar-title" data-i18n="appName">श्री सर्वम्</span>
+          <span class="topbar-sub" data-i18n="appTagline">सुपर-ऐप शेल एवं मुक्त मीडिया केंद्र</span>
+        </span>
+      </button>
+
+      <!-- Global Instant Search -->
+      <div class="global-search-wrap" role="search">
+        <div class="global-search-box">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+          </svg>
+          <input type="search" id="globalSearchInput" class="global-search-input" autocomplete="off" data-i18n-placeholder="searchPlaceholder" placeholder="Search 7 Shri apps, videos, short clips, posts, #tags...">
+          <button type="button" id="globalSearchClear" class="global-search-clear" hidden data-i18n-title="searchClear" aria-label="Clear search">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+        </div>
+        <div id="globalSearchResults" class="search-results-dropdown" hidden role="listbox"></div>
+      </div>
+
+      <!-- Top Bar Controls -->
+      <div class="topbar-actions">
+        <div class="lang-switcher" role="group" aria-label="Language switcher">
+          <button type="button" class="lang-btn" data-lang="hi">हिन्दी</button>
+          <button type="button" class="lang-btn" data-lang="en">EN</button>
+          <button type="button" class="lang-btn" data-lang="sa">संस्कृतम्</button>
+        </div>
+
+        <button type="button" id="themeCycleBtn" class="btn btn-icon" data-i18n-title="themeSwitch" aria-label="Cycle theme">
+          <span id="themeIconHost"></span>
+        </button>
+
+        <button type="button" id="quickStudioBtn" class="btn btn-icon hide-xs" data-i18n-title="navStudio" aria-label="Creator Studio">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="3" width="18" height="18" rx="3"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Workspace Frame -->
+    <div class="workspace-frame">
+      <!-- Tablet / Desktop Collapsible Left Sidebar -->
+      <aside class="sidebar" id="appSidebar" aria-label="Primary navigation">
+        <nav class="sidebar-nav">
+          <div class="sidebar-section-label" data-i18n="navSectionMain">कार्यक्षेत्र</div>
+          <button type="button" class="nav-item active" data-route="home">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+            <span class="nav-label" data-i18n="navHome">इकोसिस्टम केंद्र</span>
+          </button>
+          <button type="button" class="nav-item" data-route="videos">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><polygon points="10 9 15 12 10 15 10 9" fill="currentColor"/></svg>
+            <span class="nav-label" data-i18n="navVideos">वीडियो मंच</span>
+          </button>
+          <button type="button" class="nav-item" data-route="clips">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2"/><polygon points="10 9 15 12 10 15 10 9" fill="currentColor"/></svg>
+            <span class="nav-label" data-i18n="navClips">लघु वीडियो</span>
+          </button>
+          <button type="button" class="nav-item" data-route="microblog">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            <span class="nav-label" data-i18n="navMicroblog">विचार मंच</span>
+          </button>
+
+          <div class="sidebar-section-label" data-i18n="navSectionTools">सृजन एवं गोपनीयता</div>
+          <button type="button" class="nav-item" data-route="studio">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4 12.5-12.5z"/></svg>
+            <span class="nav-label" data-i18n="navStudio">क्रिएटर स्टूडियो</span>
+          </button>
+          <button type="button" class="nav-item" data-route="vault">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            <span class="nav-label" data-i18n="navVault">बैकअप व तिजोरी</span>
+          </button>
+        </nav>
+
+        <div class="sidebar-footer-card">
+          <div class="sidebar-meta-row">
+            <span id="sidebarNetworkBadge" class="status-dot-label">
+              <span class="status-dot online" id="sidebarNetDot"></span>
+              <span id="sidebarNetText" data-i18n="onlineStatus">ऑनलाइन</span>
+            </span>
+            <span class="badge badge-brand" id="sidebarThemeBadge">Light</span>
+          </div>
+          <div id="sidebarTodayDate" class="field-hint"></div>
+          <div class="field-hint" data-i18n="localOnly">शून्य ट्रैकर · स्थानीय डेटा</div>
+        </div>
+      </aside>
+
+      <!-- Main Route Views -->
+      <main class="main-content" id="mainContent">
+        <section id="view-home" class="view-panel active" aria-label="Shri Ecosystem Command Center"></section>
+        <section id="view-videos" class="view-panel" aria-label="Video Channels"></section>
+        <section id="view-clips" class="view-panel clips-panel" aria-label="Short Clips"></section>
+        <section id="view-microblog" class="view-panel" aria-label="Microblog"></section>
+        <section id="view-studio" class="view-panel" aria-label="Creator Studio and Community Feeds"></section>
+        <section id="view-vault" class="view-panel" aria-label="Backup and Privacy Vault"></section>
+
+        <!-- Localized Attribution & GNU AGPLv3 Footer -->
+        <footer class="app-footer" role="contentinfo">
+          <div class="footer-inner">
+            <div class="footer-brand-line">
+              <img src="./favicon.svg" alt="श्री" width="20" height="20">
+              <span data-i18n="openSourceFooter">श्रीराधाकृष्णशरणम् इन्फॉर्मेटिक्स का एक उपक्रम</span>
+            </div>
+            <div class="footer-links">
+              <a href="https://github.com/Shriradhakrishnasharnam-Informatics/shri-sarvam" target="_blank" rel="noopener noreferrer" data-i18n="sourceCodeLabel">स्रोत कोड (GNU AGPLv3)</a>
+              <a href="./NOTICE.md" target="_blank" rel="noopener noreferrer" data-i18n="legalNoticeLabel">विधिक एवं ट्रेडमार्क सूचना</a>
+              <a href="https://shriradhakrishnasharnam-informatics.github.io/" target="_blank" rel="noopener noreferrer" data-i18n="portalLabel">आधिकारिक पोर्टल</a>
+            </div>
+          </div>
+        </footer>
+      </main>
+    </div>
+
+    <!-- Mobile Bottom Navigation -->
+    <nav class="bottom-nav" aria-label="Mobile navigation">
+      <div class="bottom-nav-inner">
+        <button type="button" class="bottom-nav-item active" data-route="home">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+          <span data-i18n="navHomeShort">मुख्य</span>
+        </button>
+        <button type="button" class="bottom-nav-item" data-route="videos">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><polygon points="10 9 15 12 10 15 10 9" fill="currentColor"/></svg>
+          <span data-i18n="navVideosShort">वीडियो</span>
+        </button>
+        <button type="button" class="bottom-nav-item" data-route="clips">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="2" width="12" height="20" rx="2"/><polygon points="10 9 15 12 10 15 10 9" fill="currentColor"/></svg>
+          <span data-i18n="navClipsShort">क्लिप</span>
+        </button>
+        <button type="button" class="bottom-nav-item" data-route="microblog">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          <span data-i18n="navMicroblogShort">विचार</span>
+        </button>
+        <button type="button" class="bottom-nav-item" data-route="studio">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4 12.5-12.5z"/></svg>
+          <span data-i18n="navStudioShort">स्टूडियो</span>
+        </button>
+        <button type="button" class="bottom-nav-item" data-route="vault">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          <span data-i18n="navVaultShort">तिजोरी</span>
+        </button>
+      </div>
+    </nav>
+  </div>
+
+  <!-- Shared Modal Dialog -->
+  <div class="modal-backdrop" id="appModal" role="dialog" aria-modal="true" aria-labelledby="appModalTitle">
+    <div class="modal-dialog" id="appModalDialog">
+      <div class="modal-header">
+        <h2 id="appModalTitle"></h2>
+        <button type="button" class="btn btn-ghost btn-icon" id="appModalClose" data-i18n-title="closeBtn" aria-label="Close">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="modal-body" id="appModalBody"></div>
+      <div class="modal-footer" id="appModalFooter"></div>
+    </div>
+  </div>
+
+  <!-- Toast Stack -->
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <!-- Modular App Scripts (Strictly relative paths for GitHub Pages) -->
+  <script src="./js/i18n.js"></script>
+  <script src="./js/db.js"></script>
+  <script src="./js/backend-adapter.js"></script>
+  <script src="./js/demo-seed.js"></script>
+  <script src="./js/app.js"></script>
+  <script src="./js/ecosystem.js"></script>
+  <script src="./js/videos.js"></script>
+  <script src="./js/clips.js"></script>
+  <script src="./js/microblog.js"></script>
+  <script src="./js/studio.js"></script>
+  <script src="./js/vault.js"></script>
+</body>
+</html>
