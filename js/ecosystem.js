@@ -155,19 +155,20 @@ window.ShriEcosystem = (() => {
     });
   }
 
-  function renderAppCard(app, pinnedIds) {
+  function renderAppCard(app, pinnedIds, runningIds) {
     const t = window.ShriI18n.t;
     const pick = window.ShriI18n.pick;
     const esc = window.ShriApp.esc;
     const isPinned = pinnedIds.includes(app.id);
+    const isRunning = runningIds.includes(app.id);
     const st = statusMap[app.id] || (navigator.onLine ? 'online' : 'offline');
     const stLabel = st === 'checking' ? t('pingChecking') : (st === 'online' ? t('pingReachable') : t('pingOffline'));
 
-    return `<article class="app-card ${isPinned ? 'pinned' : ''}">
+    return `<article class="app-card app-card-clickable ${isPinned ? 'pinned' : ''}" data-launch-card="${esc(app.id)}" role="button" tabindex="0" aria-label="${esc(t('openApp'))}: ${esc(pick(app.name))}">
       <div class="app-card-top">
         <span class="app-icon-tile" style="--app-accent:${esc(app.color)}">${esc(app.glyph)}</span>
         <div class="app-card-title-wrap">
-          <div class="app-card-title">${esc(pick(app.name))}</div>
+          <div class="app-card-title">${esc(pick(app.name))}${isRunning ? `<span class="app-card-running-pill">${esc(t('runningBadge'))}</span>` : ''}</div>
           <div class="app-card-cat">${esc(t(CAT_LABELS[app.category] || 'catAll'))}</div>
         </div>
         <button type="button" class="app-pin-btn ${isPinned ? 'active' : ''}" data-pin-id="${esc(app.id)}" title="${esc(t(isPinned ? 'unpinApp' : 'pinApp'))}" aria-label="${esc(t(isPinned ? 'unpinApp' : 'pinApp'))}">
@@ -180,9 +181,9 @@ window.ShriEcosystem = (() => {
           <span class="status-dot ${st}"></span>
           <span class="status-text">${esc(stLabel)}</span>
         </span>
-        <a class="btn btn-primary btn-sm" href="${esc(app.url)}" target="_blank" rel="noopener noreferrer">
-          ${esc(t('launchApp'))} ${window.ShriApp.ICONS.external}
-        </a>
+        <button type="button" class="btn btn-primary btn-sm" data-launch-btn="${esc(app.id)}">
+          ${esc(t('openApp'))} ${window.ShriApp.ICONS.arrowRight}
+        </button>
       </div>
     </article>`;
   }
@@ -214,6 +215,7 @@ window.ShriEcosystem = (() => {
     });
 
     const pinnedApps = APPS.filter((a) => pinnedIds.includes(a.id));
+    const runningIds = window.ShriMiniApps ? window.ShriMiniApps.getRunningIds() : [];
 
     // Recent activity items (watch history + newest posts)
     const recentItems = [
@@ -289,14 +291,14 @@ window.ShriEcosystem = (() => {
         </div>
         <div class="recent-strip" style="margin-bottom:1.25rem;">
           ${pinnedApps.map((app) => `
-            <a class="recent-item-card" href="${esc(app.url)}" target="_blank" rel="noopener noreferrer">
+            <button type="button" class="recent-item-card" data-launch-btn="${esc(app.id)}">
               <span class="app-icon-tile" style="width:40px;height:40px;font-size:1.1rem;--app-accent:${esc(app.color)}">${esc(app.glyph)}</span>
               <span style="min-width:0;flex:1;">
-                <strong style="display:block;font-size:var(--fs-sm);color:var(--text-primary);">${esc(pick(app.name))}</strong>
+                <strong style="display:block;font-size:var(--fs-sm);color:var(--text-primary);">${esc(pick(app.name))}${runningIds.includes(app.id) ? `<span class="app-card-running-pill">${esc(t('runningBadge'))}</span>` : ''}</strong>
                 <span class="field-hint">${esc(t(CAT_LABELS[app.category]))}</span>
               </span>
-              ${window.ShriApp.ICONS.external}
-            </a>
+              ${window.ShriApp.ICONS.arrowRight}
+            </button>
           `).join('')}
         </div>
       ` : ''}
@@ -312,7 +314,7 @@ window.ShriEcosystem = (() => {
       </div>
 
       <div class="ecosystem-grid">
-        ${filteredApps.map((a) => renderAppCard(a, pinnedIds)).join('')}
+        ${filteredApps.map((a) => renderAppCard(a, pinnedIds, runningIds)).join('')}
       </div>
 
       <div class="section-heading-row" style="margin-top:1.75rem;">
@@ -342,12 +344,34 @@ window.ShriEcosystem = (() => {
     });
 
     panel.querySelectorAll('[data-pin-id]').forEach((btn) => {
-      btn.addEventListener('click', () => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
         const id = btn.dataset.pinId;
         const cur = window.ShriDB.getPrefs().pinnedApps || [];
         const next = cur.includes(id) ? cur.filter((x) => x !== id) : [...cur, id];
         window.ShriDB.savePrefs({ pinnedApps: next });
         render();
+      });
+    });
+
+    panel.querySelectorAll('[data-launch-btn]').forEach((btn) => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        window.ShriApp.openMiniApp(btn.dataset.launchBtn);
+      });
+    });
+
+    panel.querySelectorAll('[data-launch-card]').forEach((card) => {
+      card.addEventListener('click', (e) => {
+        if (e.target.closest('[data-pin-id]')) return;
+        window.ShriApp.openMiniApp(card.dataset.launchCard);
+      });
+      card.addEventListener('keydown', (e) => {
+        if (e.target.closest('[data-pin-id]')) return;
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          window.ShriApp.openMiniApp(card.dataset.launchCard);
+        }
       });
     });
 

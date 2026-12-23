@@ -308,7 +308,30 @@ window.ShriI18n = (() => {
       cancelBtn: 'Cancel',
       confirmBtn: 'Confirm',
       saveBtn: 'Save',
-      errorGeneric: 'Something went wrong. Please try again.'
+      errorGeneric: 'Something went wrong. Please try again.',
+
+      // Native Mini-App Workspace
+      openApp: 'Open App',
+      backToHome: 'Home',
+      appSwitcher: 'Switch Shri App',
+      runningApps: 'Running in Memory',
+      allApps: 'All 7 Shri Apps',
+      closeMiniApp: 'Close app',
+      reloadApp: 'Reload',
+      focusMode: 'Focus Mode',
+      exitFocusMode: 'Exit Focus',
+      moreOptions: 'More options',
+      openStandalone: 'Open Standalone',
+      loadingApp: 'Opening module inside Shri Sarvam…',
+      loadingAppSub: 'Keep-Alive workspace caches up to 4 open apps for instant switching.',
+      appOfflineTitle: 'Module Unavailable or Offline',
+      appOfflineDesc: 'This Shri module could not be loaded inside the workspace right now. Check your connection or confirm the module is deployed on GitHub Pages.',
+      retryApp: 'Retry',
+      runningBadge: 'Open',
+      keepAliveHint: 'Up to 4 open apps stay cached for instant switch.',
+      showNav: 'Show Nav',
+      hideNav: 'Hide Nav',
+      noRunningApps: 'No other apps open yet.'
     },
 
     hi: {
@@ -608,7 +631,30 @@ window.ShriI18n = (() => {
       cancelBtn: 'रद्द करें',
       confirmBtn: 'पुष्टि करें',
       saveBtn: 'सहेजें',
-      errorGeneric: 'कुछ त्रुटि हुई। कृपया पुनः प्रयास करें।'
+      errorGeneric: 'कुछ त्रुटि हुई। कृपया पुनः प्रयास करें।',
+
+      // Native Mini-App Workspace
+      openApp: 'ऐप खोलें',
+      backToHome: 'मुख्य',
+      appSwitcher: 'श्री ऐप बदलें',
+      runningApps: 'सक्रिय (मेमोरी में)',
+      allApps: 'सभी 7 श्री ऐप',
+      closeMiniApp: 'ऐप बंद करें',
+      reloadApp: 'पुनः लोड करें',
+      focusMode: 'फ़ोकस मोड',
+      exitFocusMode: 'सामान्य दृश्य',
+      moreOptions: 'अन्य विकल्प',
+      openStandalone: 'अलग टैब में खोलें',
+      loadingApp: 'श्री सर्वम् के भीतर मॉड्यूल खुल रहा है…',
+      loadingAppSub: 'तुरंत बदलने के लिए अधिकतम 4 खुले ऐप कैश में सक्रिय रहते हैं।',
+      appOfflineTitle: 'मॉड्यूल अनुपलब्ध या ऑफ़लाइन',
+      appOfflineDesc: 'यह श्री मॉड्यूल अभी कार्यक्षेत्र में लोड नहीं हो सका। इंटरनेट कनेक्शन जाँचें या सुनिश्चित करें कि यह GitHub Pages पर तैनात है।',
+      retryApp: 'पुनः प्रयास करें',
+      runningBadge: 'सक्रिय',
+      keepAliveHint: 'त्वरित स्विच हेतु अधिकतम 4 खुले ऐप स्मृति में रहते हैं।',
+      showNav: 'नेविगेशन दिखाएँ',
+      hideNav: 'नेविगेशन छुपाएँ',
+      noRunningApps: 'अभी कोई अन्य ऐप खुला नहीं है।'
     },
 
     sa: {
@@ -908,7 +954,30 @@ window.ShriI18n = (() => {
       cancelBtn: 'निरस्यतु',
       confirmBtn: 'निश्चिनोतु',
       saveBtn: 'रक्षतु',
-      errorGeneric: 'दोषः उत्पन्नः। कृपया पुनः प्रयतताम्।'
+      errorGeneric: 'दोषः उत्पन्नः। कृपया पुनः प्रयतताम्।',
+
+      // Native Mini-App Workspace
+      openApp: 'अनुप्रयोगं उद्घाटयतु',
+      backToHome: 'मुख्यम्',
+      appSwitcher: 'श्री-अनुप्रयोगं परिवर्तयतु',
+      runningApps: 'सक्रियाः (स्मृतौ)',
+      allApps: 'सर्वाणि सप्त श्री-उपकरणानि',
+      closeMiniApp: 'अनुप्रयोगं पिदधातु',
+      reloadApp: 'पुनः आनयतु',
+      focusMode: 'एकाग्र-विधिः',
+      exitFocusMode: 'सामान्य-दृश्यम्',
+      moreOptions: 'अन्ये विकल्पाः',
+      openStandalone: 'पृथक्-पटले उद्घाटयतु',
+      loadingApp: 'श्री सर्वम् अन्तः अनुप्रयोगः उद्घाट्यते…',
+      loadingAppSub: 'त्वरित-परिवर्तनाय चत्वारः अनुप्रयोगाः स्मृतौ तिष्ठन्ति।',
+      appOfflineTitle: 'अनुप्रयोगः अनुपलब्धः वा ऑफ़लाइन',
+      appOfflineDesc: 'अयं श्री-अनुप्रयोगः अस्मिन् समये कार्यक्षेत्रे न आनीतः। संयोगं परीक्षतु वा GitHub Pages स्थापनं निश्चिनोतु।',
+      retryApp: 'पुनः प्रयतताम्',
+      runningBadge: 'सक्रियम्',
+      keepAliveHint: 'त्वरित-परिवर्तनाय चत्वारः सक्रियाः अनुप्रयोगाः रक्ष्यन्ते।',
+      showNav: 'दिग्दर्शनं दर्शयतु',
+      hideNav: 'दिग्दर्शनं गोपयतु',
+      noRunningApps: 'अन्यः कोऽपि अनुप्रयोगः न उद्घाटितः।'
     }
   };
 

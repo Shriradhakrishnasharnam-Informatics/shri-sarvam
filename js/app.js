@@ -27,6 +27,7 @@ window.ShriApp = (() => {
     quote: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"/><path d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2h.75c0 2.25.25 4-2.75 4v3c0 1 0 1 1 1z"/></svg>',
     trash: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>',
     external: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>',
+    arrowRight: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>',
     play: '<svg viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>',
     pause: '<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>',
     volumeOn: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>',
@@ -221,10 +222,12 @@ window.ShriApp = (() => {
     if (metaTheme) {
       metaTheme.content = valid === 'dark' ? '#12100E' : (valid === 'grayscale' ? '#000000' : '#D84315');
     }
+    if (window.ShriMiniApps) window.ShriMiniApps.broadcastSync();
   }
 
   function applyFontScale(scale) {
     document.documentElement.dataset.fontScale = scale || 'md';
+    if (window.ShriMiniApps) window.ShriMiniApps.broadcastSync();
   }
 
   function updateNetworkIndicator() {
@@ -267,8 +270,46 @@ window.ShriApp = (() => {
     }
   }
 
+  let pushedMiniAppHistory = false;
+
+  function openMiniApp(appId, opts = {}) {
+    if (!window.ShriMiniApps) return;
+    if (currentRoute === 'clips' && window.ShriClips) window.ShriClips.onLeave();
+    if (currentRoute === 'videos' && window.ShriVideos) window.ShriVideos.onLeave();
+
+    const ok = window.ShriMiniApps.show(appId);
+    if (!ok) return;
+
+    currentRoute = 'app';
+    const nextHash = `#app/${appId}`;
+    if (opts.skipHistory) {
+      // triggered by popstate / initial hash load
+    } else if (opts.replaceHistory || window.location.hash.startsWith('#app/')) {
+      history.replaceState({ route: 'app', appId }, '', nextHash);
+    } else {
+      history.pushState({ route: 'app', appId }, '', nextHash);
+      pushedMiniAppHistory = true;
+    }
+
+    document.querySelectorAll('.nav-item, .bottom-nav-item').forEach((btn) => {
+      btn.classList.toggle('active', btn.dataset.route === 'home');
+    });
+  }
+
+  function exitMiniAppViaBack() {
+    if (pushedMiniAppHistory && window.location.hash.startsWith('#app/')) {
+      pushedMiniAppHistory = false;
+      history.back();
+      return;
+    }
+    navigate('home');
+  }
+
   function navigate(route, opts = {}) {
     const target = ROUTES.includes(route) ? route : 'home';
+    if (window.ShriMiniApps && window.ShriMiniApps.isActive()) {
+      window.ShriMiniApps.hide();
+    }
     if (currentRoute === 'clips' && target !== 'clips' && window.ShriClips) {
       window.ShriClips.onLeave();
     }
@@ -276,8 +317,9 @@ window.ShriApp = (() => {
       window.ShriVideos.onLeave();
     }
     currentRoute = target;
-    if (window.location.hash !== `#${target}`) {
-      history.replaceState(null, '', `#${target}`);
+    pushedMiniAppHistory = false;
+    if (!opts.skipHistory && window.location.hash !== `#${target}`) {
+      history.replaceState({ route: target }, '', `#${target}`);
     }
 
     document.querySelectorAll('.view-panel').forEach((panel) => {
@@ -303,6 +345,7 @@ window.ShriApp = (() => {
     window.ShriI18n.applyDom();
     updateNetworkIndicator();
     updateSidebarDate();
+    if (window.ShriMiniApps) window.ShriMiniApps.broadcastSync();
     if (currentRoute === 'home' && window.ShriEcosystem) window.ShriEcosystem.render();
     if (currentRoute === 'videos' && window.ShriVideos) window.ShriVideos.render();
     if (currentRoute === 'clips' && window.ShriClips) window.ShriClips.render();
@@ -362,7 +405,7 @@ window.ShriApp = (() => {
     if (apps.length) {
       html += `<div class="search-group-title">${esc(t('navHome'))}</div>`;
       apps.forEach((a) => {
-        html += `<button type="button" class="search-hit" data-hit-type="app" data-url="${esc(a.url)}">
+        html += `<button type="button" class="search-hit" data-hit-type="app" data-app-id="${esc(a.id)}">
           <span class="avatar avatar-sm" style="background:${esc(a.color)}">${esc(a.glyph)}</span>
           <span class="search-hit-body">
             <span class="search-hit-title">${esc(pick(a.name))}</span>
@@ -436,7 +479,7 @@ window.ShriApp = (() => {
         const type = btn.dataset.hitType;
         dropdown.hidden = true;
         if (type === 'app') {
-          window.open(btn.dataset.url, '_blank', 'noopener,noreferrer');
+          openMiniApp(btn.dataset.appId);
         } else if (type === 'video') {
           navigate('videos', { watchId: btn.dataset.id });
         } else if (type === 'clip') {
@@ -448,6 +491,18 @@ window.ShriApp = (() => {
         }
       });
     });
+  }
+
+  function applyHashRoute(skipHistory = true) {
+    const raw = window.location.hash.replace(/^#/, '');
+    if (raw.startsWith('app/')) {
+      const slug = raw.slice(4);
+      if (window.ShriEcosystem && window.ShriEcosystem.APPS.some((a) => a.id === slug)) {
+        openMiniApp(slug, { skipHistory });
+        return;
+      }
+    }
+    navigate(ROUTES.includes(raw) ? raw : 'home', { skipHistory });
   }
 
   function registerServiceWorker() {
@@ -540,6 +595,11 @@ window.ShriApp = (() => {
     window.addEventListener('online', updateNetworkIndicator);
     window.addEventListener('offline', updateNetworkIndicator);
 
+    // Android hardware/gesture Back & browser history navigation
+    window.addEventListener('popstate', () => {
+      applyHashRoute(true);
+    });
+
     // PWA Install prompt capture
     window.addEventListener('beforeinstallprompt', (e) => {
       e.preventDefault();
@@ -558,9 +618,8 @@ window.ShriApp = (() => {
     // Register SW
     registerServiceWorker();
 
-    // Route from hash
-    const hash = window.location.hash.replace('#', '');
-    navigate(ROUTES.includes(hash) ? hash : 'home');
+    // Initial route from hash (supports #app/<slug> deep links)
+    applyHashRoute(true);
   }
 
   document.addEventListener('DOMContentLoaded', init);
@@ -581,6 +640,8 @@ window.ShriApp = (() => {
     triggerInstall,
     dismissInstallBanner,
     navigate,
+    openMiniApp,
+    exitMiniAppViaBack,
     refreshAllLanguage,
     getCurrentRoute: () => currentRoute
   };

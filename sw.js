@@ -6,7 +6,7 @@
  * See LICENSE for full AGPLv3 terms and NOTICE for trademark & commercial licensing.
  */
 
-const CACHE_NAME = 'shri-sarvam-v1.0.0';
+const CACHE_NAME = 'shri-sarvam-v1.1.0';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -20,6 +20,7 @@ const CORE_ASSETS = [
   './js/backend-adapter.js',
   './js/demo-seed.js',
   './js/app.js',
+  './js/miniapps.js',
   './js/ecosystem.js',
   './js/videos.js',
   './js/clips.js',
