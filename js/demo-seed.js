@@ -211,9 +211,9 @@ window.ShriDemo = (() => {
       {
         id: 'demo_vid_4',
         title: {
-          en: 'Designing Readable Devanagari UI for 12-Inch Tablets',
-          hi: '12-इंच टैबलेट हेतु पठनीय देवनागरी यूज़र इंटरफ़ेस',
-          sa: 'द्वादशाङ्गुल-फलकाय पठनीय-देवनागरी-निर्माणम्'
+          en: 'Designing Readable Devanagari UI for Tablets',
+          hi: 'टैबलेट हेतु पठनीय देवनागरी यूज़र इंटरफ़ेस',
+          sa: 'टैब्लेट्-फलकाय पठनीय-देवनागरी-निर्माणम्'
         },
         description: {
           en: 'Practical tips for preventing upper and lower matra clipping, selecting balanced line heights, and maintaining crystal-clear contrast in Grayscale reading mode.',
@@ -444,8 +444,8 @@ window.ShriDemo = (() => {
         authorName: 'Panini & Code',
         authorHandle: '@sanskrit_studio',
         text: {
-          en: 'Clean chapter timestamps and Grayscale contrast make this a pleasure to study on a 12-inch tablet.',
-          hi: 'स्पष्ट अध्याय समय-चिह्न और ग्रेस्केल कॉन्ट्रास्ट के कारण 12-इंच टैबलेट पर अध्ययन अत्यंत सहज है।',
+          en: 'Clean chapter timestamps and Grayscale contrast make this a pleasure to study on a tablet.',
+          hi: 'स्पष्ट अध्याय समय-चिह्न और ग्रेस्केल कॉन्ट्रास्ट के कारण टैबलेट पर अध्ययन अत्यंत सहज है।',
           sa: 'स्पष्ट-अध्याय-कालचिह्नानि धूसर-विभेदश्च अध्ययनं सरलं कुर्वन्ति।'
         },
         isDemo: true,
